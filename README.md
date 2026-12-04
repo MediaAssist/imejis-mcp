@@ -79,9 +79,9 @@ Ruby, Go, PHP, Java, and C#: https://www.imejis.io/apis
 
 ## Pricing
 
-The free plan includes 100 renders per month, no credit card. Agent renders
-count against your plan the same as a direct API call. See
-https://www.imejis.io/pricing.
+There is a permanent free plan with a monthly render allowance, no credit
+card. Agent renders count against your plan the same as a direct API call.
+Current prices and allowances: https://www.imejis.io/pricing.
 
 ## Links
 
