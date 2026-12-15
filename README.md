@@ -36,7 +36,7 @@ Add the endpoint as a remote MCP server and authorize once over OAuth.
 Once connected, the agent discovers the full catalog, designs, and renders:
 
 - **Discover:** `get_design_guide`, `list_component_types` (all 27 components:
-  text, images, QR codes, barcodes, tables, and 12+ chart types), generated
+  text, images, QR codes, barcodes, tables, KPI tiles, maps and 22 chart types), generated
   from the same registry the renderer validates against, so it never drifts.
 - **Design:** `create_design`, `create_design_from_template`, `update_design`,
   `duplicate_design`, `preview_design`, plus `create_design_variation` to add
@@ -57,6 +57,14 @@ Once connected, the agent discovers the full catalog, designs, and renders:
   `submit_template_for_review` and follow it with `list_template_reviews`.
   Approving is an admin action in the imejis dashboard — there is no tool for
   it, so an agent can ask but never publish to the gallery itself.
+- **Carousels:** browse the ready-made multi-slide sets
+  (`list_carousel_groups`, `get_carousel_group`), clone one with
+  `create_carousel`, and manage it with `list_carousels`, `get_carousel`,
+  `update_carousel` and `delete_carousel`.
+- **Reporting:** `list_render_logs` shows what each past render did, including
+  failures; `list_stored_exports` / `get_stored_export` find a URL you already
+  rendered instead of paying for it twice; `get_storage_usage` and
+  `get_render_entitlement` report what is stored and what the plan allows.
 - **Assets & account:** manage files, fonts, templates, API keys, and read plan,
   credits, and quota.
 
