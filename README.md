@@ -1,8 +1,8 @@
-# Imejis MCP Server
+# imejis MCP server
 
 [![smithery badge](https://smithery.ai/badge/support-ftxl/imejis-mcp)](https://smithery.ai/servers/support-ftxl/imejis-mcp)
 
-Give your AI agent a design studio. The Imejis MCP server lets Claude, ChatGPT,
+Give your AI agent a design studio. The imejis MCP server lets Claude, ChatGPT,
 Cursor, or any MCP client design and render **real, on-brand images** for you.
 
 Your agent designs a template once, then renders it in bulk with the same layout
@@ -35,12 +35,17 @@ Add the endpoint as a remote MCP server and authorize once over OAuth.
 
 Once connected, the agent discovers the full catalog, designs, and renders:
 
-- **Discover:** `get_design_guide`, `list_component_types` (all 27 components:
-  text, images, QR codes, barcodes, tables, KPI tiles, maps and 22 chart types), generated
-  from the same registry the renderer validates against, so it never drifts.
+- **Discover:** `get_design_guide`, `list_component_types` (all 27 component
+  types: text, images, shapes, QR codes, barcodes, and 19 chart and data
+  components such as charts, tables, KPI tiles and maps), generated from the
+  same registry the renderer validates against, so it never drifts. Find your
+  work with `list_designs`, `get_design`, `list_templates`, `get_template`,
+  `search` and `fetch`; `get_design_render_config` lists a design's
+  overridable fields.
 - **Design:** `create_design`, `create_design_from_template`, `update_design`,
   `duplicate_design`, `preview_design`, plus `create_design_variation` to add
-  another size (it reflows the master's layout onto the new canvas).
+  another size (it reflows the master's layout onto the new canvas) and
+  `delete_design_variation` / `delete_design` to remove one.
 - **Render:** `export_design` (one image), `get_render_url` (a permanent URL
   that re-renders per request with field overrides), `get_stored_image_url`
   (stores the render, returns a hosted or expiring URL) and `bulk_export` (up
@@ -52,9 +57,11 @@ Once connected, the agent discovers the full catalog, designs, and renders:
   design a public page anyone with the URL can open, and
   `create_template_from_design` makes it reusable across the workspace. Both
   serve a pinned version, so `update_share_link` / `sync_template` /
-  `set_live_version` control exactly what the public sees.
+  `set_live_version` control exactly what the public sees, and
+  `get_design_publication` reports all of it in one read.
 - **Gallery:** ask an admin to list a template publicly with
-  `submit_template_for_review` and follow it with `list_template_reviews`.
+  `submit_template_for_review`, follow it with `list_template_reviews`, and
+  cancel it with `withdraw_template_review`.
   Approving is an admin action in the imejis dashboard — there is no tool for
   it, so an agent can ask but never publish to the gallery itself.
 - **Carousels:** browse the ready-made multi-slide sets
@@ -65,11 +72,16 @@ Once connected, the agent discovers the full catalog, designs, and renders:
   failures; `list_stored_exports` / `get_stored_export` find a URL you already
   rendered instead of paying for it twice; `get_storage_usage` and
   `get_render_entitlement` report what is stored and what the plan allows.
-- **Assets & account:** manage files, fonts, templates, API keys, and read plan,
-  credits, and quota.
+- **Assets:** `upload_file` / `list_files` / `delete_file` for images,
+  `upload_font` / `list_my_fonts` / `delete_font` for custom fonts, and
+  `list_fonts` for the built-in families. Templates, share links, stored
+  exports and API keys have their own list and delete tools.
+- **Account:** plan, credits, quota and API usage (`get_subscription`,
+  `get_credit_balance`, `get_all_quota_usage`, `get_api_usage` and more), plus
+  `list_workspaces` / `get_workspace`.
 
-Anywhere a tool takes a design id, both ids work: the one a list returns or the
-short code from a render URL.
+Anywhere a tool takes a `designId`, both ids work: the `id` a list returns or
+the short `renderCode` from a render URL.
 
 It also ships ready-made **prompts**: `create_social_post`, `make_og_image`,
 `edit_design`, `turn_design_into_api` and `export_design_image`.
@@ -77,7 +89,7 @@ It also ships ready-made **prompts**: `create_social_post`, `make_og_image`,
 ## Try these
 
 - "Create a 1200×630 OG image for a post titled 'How MCP works' and export the PNG."
-- "Make a QR code that links to imejis.io/agents and give me the SVG."
+- "Make a QR code that links to imejis.io/agents and give me a PNG link."
 - "Build a bar chart from this data, then render one image per row of my CSV with the same layout."
 
 ## Prefer code?
