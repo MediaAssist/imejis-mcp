@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "imejis",
+  "owner": {
+    "name": "imejis",
+    "url": "https://www.imejis.io"
+  },
+  "metadata": {
+    "description": "The imejis plugin for Claude Code: the hosted imejis MCP plus 17 skills for making on-brand images.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "imejis",
+      "source": "./",
+      "description": "Design and render on-brand images from Claude: posts, stories, carousels, ads, thumbnails, OG images, charts and personalised images, with the imejis MCP.",
+      "category": "design"
+    }
+  ]
+}

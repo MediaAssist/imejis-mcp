@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "imejis": {
+      "type": "http",
+      "url": "https://api.imejis.io/api/mcp"
+    }
+  }
+}
