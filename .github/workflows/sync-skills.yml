@@ -1,0 +1,54 @@
+name: Sync skills
+
+# The skills are written in the imejis monorepo and served at
+# https://api.imejis.io/.well-known/agent-skills/. Once a week (or on demand)
+# this copies the served skills into skills/ and opens a pull request when
+# anything changed, so a person reviews every update before it ships.
+
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Copy the served skills
+        run: node scripts/sync-skills.mjs
+      - name: Bump the plugin version when skills changed
+        run: |
+          if [ -n "$(git status --porcelain skills)" ]; then
+            node -e '
+              const fs = require("fs");
+              for (const [file, path] of [[".claude-plugin/plugin.json", ["version"]], [".claude-plugin/marketplace.json", ["metadata", "version"]]]) {
+                const json = JSON.parse(fs.readFileSync(file, "utf8"));
+                const holder = path.slice(0, -1).reduce((o, k) => o[k], json);
+                const key = path.at(-1);
+                const [major, minor, patch] = holder[key].split(".").map(Number);
+                holder[key] = `${major}.${minor}.${patch + 1}`;
+                fs.writeFileSync(file, JSON.stringify(json, null, 2) + "\n");
+              }'
+          fi
+      - name: Open a pull request
+        uses: peter-evans/create-pull-request@v8
+        with:
+          branch: chore/sync-skills
+          commit-message: Sync skills from api.imejis.io
+          title: Sync skills from api.imejis.io
+          body: |
+            The skills served at https://api.imejis.io/.well-known/agent-skills/ changed.
+            This copies them into `skills/` with `node scripts/sync-skills.mjs`.
+            The plugin version is bumped so installed plugins pick the change up.
+          add-paths: |
+            skills/
+            .claude-plugin/
+          delete-branch: true

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "imejis",
+  "displayName": "imejis",
+  "version": "1.0.0",
+  "description": "Design and render on-brand images from Claude with the imejis MCP: brand kits, social posts, stories and status, carousels, ads, YouTube thumbnails and OG images, data graphics and charts, and personalised images from a spreadsheet, rendered as PNG, JPEG, WebP or PDF from designs you can reuse and edit.",
+  "author": {
+    "name": "imejis",
+    "url": "https://www.imejis.io"
+  },
+  "homepage": "https://www.imejis.io/agents",
+  "repository": "https://github.com/MediaAssist/imejis-mcp",
+  "license": "MIT",
+  "keywords": [
+    "imejis",
+    "image-generation",
+    "design",
+    "social-media",
+    "instagram",
+    "carousel",
+    "stories",
+    "ads",
+    "og-image",
+    "thumbnails",
+    "charts",
+    "brand-kit",
+    "mcp",
+    "skills"
+  ],
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://www.imejis.io/agents",
+  "privacyPolicyUrl": "https://www.imejis.io/privacy-policy"
+}

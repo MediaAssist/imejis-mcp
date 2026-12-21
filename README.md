@@ -17,12 +17,84 @@ deterministic and pixel-perfect, so your brand never drifts.
 - **Server card:** https://www.imejis.io/.well-known/mcp/server-card.json
 
 > This is a hosted MCP server. This repository holds its public metadata
-> (`server.json`) and connection docs; the server runs at `api.imejis.io`.
+> (`server.json`), its connection docs, and the **imejis plugin for Claude
+> Code**: the MCP plus 17 skills that teach your agent how to make good images
+> with it. The server runs at `api.imejis.io`.
+
+## Install the Claude Code plugin
+
+The plugin brings the imejis MCP and all the skills in one step:
+
+```
+/plugin marketplace add MediaAssist/imejis-mcp
+/plugin install imejis@imejis
+```
+
+Then open `/mcp`, pick **imejis** and sign in once. Ask for what you want to
+make, for example *"Make a week of Instagram posts for my bakery"*, and Claude
+loads the right skill by itself.
+
+**Other agents** (Cursor, Codex, Gemini CLI and any skills-aware agent):
+
+```bash
+npx skills add MediaAssist/imejis-mcp
+```
+
+Then connect the MCP with your agent's own steps, under [Connect](#connect).
+
+**By hand:**
+
+```bash
+git clone https://github.com/MediaAssist/imejis-mcp.git
+cp -r imejis-mcp/skills/* ~/.claude/skills/
+claude mcp add --transport http imejis https://api.imejis.io/api/mcp
+```
+
+## Skills
+
+Each skill is one `SKILL.md`. Claude reads only the short description of each
+until a request needs it, so having all of them installed costs little.
+
+**What you are making**
+
+| Skill | Use it for |
+| --- | --- |
+| `imejis-brand-kit` | Capture a brand's logo, colours, fonts and voice once, from its website or files, so every image after it stays on brand |
+| `imejis-social-posts` | Single posts for Instagram, Facebook, LinkedIn, X, Threads and Pinterest, one at a time or a week's worth, with captions |
+| `imejis-stories` | 9:16 Stories, WhatsApp Status, Reels, Shorts and TikTok covers, inside each platform's safe zones |
+| `imejis-carousel-posts` | Multi-slide carousels for Instagram and LinkedIn, as ordered PNGs or one PDF |
+| `imejis-ads` | Ad creatives for Meta, TikTok, LinkedIn, Pinterest and display banners, in every placement size, with copy variants and a test plan |
+| `imejis-thumbnails-and-covers` | YouTube thumbnails, OG and link previews, blog headers, podcast and newsletter covers, email headers and profile banners |
+| `imejis-data-graphics` | KPI cards, charts, leaderboards and report images from real numbers, including images that refresh from live data |
+| `imejis-personalized-images` | One image per person or row: certificates, tickets, badges, invitations, coupons with QR codes |
+
+**How imejis works**
+
+| Skill | Use it for |
+| --- | --- |
+| `imejis-api` | The entry point: how to connect, the rules for every call, and which skill fits |
+| `imejis-design-authoring` | Build or edit a design layer by layer and check it visually |
+| `imejis-templates` | Start from a ready-made template |
+| `imejis-render-api` | Render with data: one-off exports, permanent render URLs, stored images, HTTP calls |
+| `imejis-bulk-and-sizes` | Many renders at once, and one design in many sizes |
+| `imejis-carousels` | The saved multi-slide sets in the imejis app |
+| `imejis-publishing` | Versions, share links, templates and rollbacks |
+| `imejis-assets` | Upload logos, photos and fonts |
+| `imejis-account` | Plan, credits, quota and usage |
+
+The skills are written in the imejis codebase and served at
+`https://api.imejis.io/.well-known/agent-skills/`, so agents can also fetch
+them straight from there. `skills/` here is a copy: don't edit it by hand. A
+weekly workflow runs `node scripts/sync-skills.mjs` and opens a pull request
+when the served skills change.
 
 ## Connect
 
 Add the endpoint as a remote MCP server and authorize once over OAuth.
 
+- **Claude Code:** install the plugin above, or run
+  `claude mcp add --transport http imejis https://api.imejis.io/api/mcp`
+  and sign in from `/mcp`.
 - **Claude:** Settings → Connectors → Add custom connector → paste
   `https://api.imejis.io/api/mcp` → approve the sign-in.
   [Full guide](https://www.imejis.io/blogs/tutorials/generate-images-claude-mcp)
